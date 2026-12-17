@@ -15,7 +15,6 @@ function editStudent(s = {}) {
     fields: [
       { name: "seat", label: "座號", type: "number", required: true, value: s.seat ?? nextSeat() },
       { name: "name", label: "姓名", required: true, value: s.name },
-      { name: "gender", label: "性別", type: "select", options: ["", "男", "女"], value: s.gender },
       { name: "parentName", label: "家長／聯絡人（例如：王媽媽）", value: s.parentName },
       { name: "parentPhone", label: "家長電話", type: "tel", value: s.parentPhone, placeholder: "0912-345-678" },
       { name: "parentPhone2", label: "第二支電話（選填）", type: "tel", value: s.parentPhone2 },
@@ -71,10 +70,9 @@ export const view = {
         </div>
       </div>
       ${list.length ? `<div class="card"><table class="table">
-        <thead><tr><th>座號</th><th>姓名</th><th>性別</th><th>家長電話</th><th>備註</th><th></th></tr></thead>
+        <thead><tr><th>座號</th><th>姓名</th><th>家長電話</th><th>備註</th><th></th></tr></thead>
         <tbody>${list.map((s) => `<tr data-id="${esc(s.id)}">
-          <td>${esc(s.seat)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.gender)}</td>
-          <td class="phones">${[s.parentPhone, s.parentPhone2].filter(Boolean).map((p) => `<a href="tel:${esc(p.replace(/[^0-9+#*]/g, ""))}" data-tel>📞 ${esc(p)}</a>`).join("<br>")}${s.parentName ? `<span class="muted small"> ${esc(s.parentName)}</span>` : ""}</td>
+          <td>${esc(s.seat)}</td><td><b>${esc(s.name)}</b></td>          <td class="phones">${[s.parentPhone, s.parentPhone2].filter(Boolean).map((p) => `<a href="tel:${esc(p.replace(/[^0-9+#*]/g, ""))}" data-tel>📞 ${esc(p)}</a>`).join("<br>")}${s.parentName ? `<span class="muted small"> ${esc(s.parentName)}</span>` : ""}</td>
           <td class="muted clip">${esc(s.note)}</td><td><button class="btn small ghost" data-edit>編輯</button></td></tr>`).join("")}
         </tbody></table></div>`
         : emptyState("還沒有學生名單。可以一次貼上全班名單，或逐一新增。", `<button class="btn primary" data-act="bulk">貼上全班名單</button>`)}
