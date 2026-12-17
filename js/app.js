@@ -5,9 +5,10 @@ import { view as counseling } from "./counseling.js";
 import { view as todos } from "./todos.js";
 import { view as behavior } from "./behavior.js";
 import { view as students } from "./students.js";
+import { view as attendance } from "./attendance.js";
 
 // 之後新增功能（出缺席、成績、作業…）只要寫一個 view 模組並加進這個陣列
-const VIEWS = [home, todos, counseling, behavior, students];
+const VIEWS = [home, attendance, todos, counseling, behavior, students];
 
 const settings = {
   id: "settings",
@@ -32,7 +33,7 @@ const settings = {
         <div class="actions"><button class="btn ghost" data-act="export">⬇️ 下載備份</button>
         <label class="btn ghost">⬆️ 從備份還原<input type="file" accept=".json,application/json" hidden data-act="import"></label></div>
       </div>
-      <div class="card"><h3>關於</h3><p class="muted">導師班級管理 第一版：輔導紀錄、代辦與行事曆、行為管理。</p></div>`;
+      <div class="card"><h3>關於</h3><p class="muted">導師班級管理：出缺席、輔導紀錄、代辦與行事曆、行為管理。</p></div>`;
     const lo = root.querySelector("[data-act=logout]");
     if (lo) lo.onclick = async () => { if (confirm("確定登出？")) await store.signOut(); };
     root.querySelector("[data-act=export]").onclick = () => {

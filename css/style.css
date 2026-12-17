@@ -152,7 +152,8 @@ textarea { resize: vertical; }
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-@media (min-width: 700px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stats .stat:first-child { grid-column: span 2; }
+@media (min-width: 700px) { .stats { grid-template-columns: repeat(5, 1fr); } .stats .stat:first-child { grid-column: auto; } }
 .stat { background: var(--card); border: 0; border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; text-align: left; cursor: pointer; display: flex; flex-direction: column; }
 .stat b { font-size: 1.8rem; line-height: 1.1; color: var(--primary); }
 .stat span { color: var(--muted); font-size: .85rem; }
@@ -270,3 +271,36 @@ textarea { resize: vertical; }
 
 .toast { position: fixed; left: 50%; top: calc(var(--top) + 14px + env(safe-area-inset-top)); transform: translate(-50%, -20px); opacity: 0; z-index: 60; background: #24302c; color: #fff; padding: .6em 1.2em; border-radius: 99px; transition: .25s; font-size: .92rem; pointer-events: none; max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* attendance */
+:root { --late: #b7791f; --late-soft: #fbf0dc; --leave: #2f6fb0; --leave-soft: #e2eef9; --duty: #6b4fb8; --duty-soft: #eee9f9; }
+.date-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.date-mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.date-mid input { width: auto; }
+.att-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 6px; }
+.att-pill { display: inline-block; font-size: .8rem; font-weight: 600; padding: .1em .6em; border-radius: 99px; background: #eceeed; }
+.late { --c: var(--late); --cs: var(--late-soft); }
+.leave { --c: var(--leave); --cs: var(--leave-soft); }
+.duty { --c: var(--duty); --cs: var(--duty-soft); }
+.absent { --c: var(--neg); --cs: var(--neg-soft); }
+.att-pill.late, .att-pill.leave, .att-pill.duty, .att-pill.absent { background: var(--cs); color: var(--c); }
+.att-num { color: var(--c); font-weight: 700; }
+.stu.att { padding-bottom: 6px; }
+.stu.att .att-status { font-size: .85rem; color: var(--pos); font-weight: 600; margin: 2px 0 4px; }
+.stu.att.st-late, .stu.att.st-leave, .stu.att.st-duty, .stu.att.st-absent { background: var(--cs); }
+.st-late { --c: var(--late); --cs: var(--late-soft); }
+.st-leave { --c: var(--leave); --cs: var(--leave-soft); }
+.st-duty { --c: var(--duty); --cs: var(--duty-soft); }
+.st-absent { --c: var(--neg); --cs: var(--neg-soft); }
+.stu.att[class*="st-"] .att-status { color: var(--c); font-size: 1rem; }
+.stu.att.sel { border-color: var(--primary); }
+.att-note { position: absolute; top: 4px; right: 8px; font-size: .8rem; }
+.stu.att.sel .att-note { display: none; }
+.note-btn { border: 0; background: none; color: var(--muted); font-size: .75rem; text-decoration: underline; cursor: pointer; padding: 2px 6px; }
+.preset.att-late { background: var(--late-soft); color: var(--late); border-color: transparent; }
+.preset.att-leave { background: var(--leave-soft); color: var(--leave); border-color: transparent; }
+.preset.att-duty { background: var(--duty-soft); color: var(--duty); border-color: transparent; }
+.preset.att-absent { background: var(--neg-soft); color: var(--neg); border-color: transparent; }
+.table tr[data-stat] { cursor: pointer; }
+.table tr[data-stat]:hover { background: var(--bg); }
+.phones a { color: var(--primary); text-decoration: none; white-space: nowrap; font-weight: 600; }

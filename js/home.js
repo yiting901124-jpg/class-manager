@@ -4,6 +4,7 @@ import { students, studentLabel } from "./students.js";
 import { todoRow, bindTodoRows, editTodo } from "./todos.js";
 import { editCounseling } from "./counseling.js";
 import { totals } from "./behavior.js";
+import { dayDoc, dayRecords } from "./attendance.js";
 
 export const view = {
   id: "home",
@@ -23,6 +24,8 @@ export const view = {
     const todayBeh = data.behaviors.filter((r) => r.date === t);
     const st = students();
     const d = new Date();
+    const att = dayDoc(t);
+    const attRec = Object.entries(dayRecords(t)).filter(([id]) => st.some((s) => s.id === id));
     root.innerHTML = `
       <div class="page-head">
         <h2>${d.getMonth() + 1} 月 ${d.getDate()} 日 星期${"日一二三四五六"[d.getDay()]}</h2>
@@ -30,6 +33,7 @@ export const view = {
       </div>
       ${!st.length ? `<div class="card welcome"><h3>👋 歡迎使用</h3><p>第一步：到「學生」頁面貼上全班名單，之後輔導紀錄和行為管理就能選學生了。</p><button class="btn primary" data-go="students">前往學生名單</button></div>` : ""}
       <div class="stats">
+        <button class="stat ${st.length && !att?.taken ? "alert" : ""}" data-go="attendance"><b>${att?.taken ? attRec.length : "—"}</b><span>${att?.taken ? "今日請假／缺席" : "今天還沒點名"}</span></button>
         <button class="stat" data-go="todos"><b>${todayList.length}</b><span>今日代辦</span></button>
         <button class="stat ${overdue.length ? "alert" : ""}" data-go="todos"><b>${overdue.length}</b><span>過期未完成</span></button>
         <button class="stat" data-go="counseling"><b>${data.counseling.filter((r) => r.status !== "已結案").length}</b><span>輔導追蹤中</span></button>
@@ -42,6 +46,8 @@ export const view = {
           ${upcoming.length ? `<h4>未來 7 天</h4><ul class="todo-list">${upcoming.map(todoRow).join("")}</ul>` : ""}
         </div>
         <div class="card">
+          <h3>今日出缺席</h3>
+          ${attRec.length ? `<ul class="beh-today">${attRec.map(([id, r]) => `<li>${esc(studentLabel(id))} <b>${esc(r.status)}</b></li>`).join("")}</ul>` : `<p class="muted">${att?.taken ? "全班到齊 👍" : "還沒點名"}</p>`}
           <h3>輔導追蹤提醒</h3>
           ${follow.length ? `<ul class="follow-list">${follow.map((r) => `<li data-cid="${esc(r.id)}">
             <span class="${r.followUp < t ? "danger-text" : r.followUp === t ? "warn-text" : "muted"}">${fmtDate(r.followUp)}</span>
