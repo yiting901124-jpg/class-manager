@@ -3,8 +3,8 @@
   "short_name": "班級管理",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fff3d1",
-  "theme_color": "#fff3d1",
+  "background_color": "#fbf8f4",
+  "theme_color": "#fbf8f4",
   "lang": "zh-Hant",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
