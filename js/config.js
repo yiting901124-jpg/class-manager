@@ -1,12 +1,9 @@
-// Firebase 設定
-// 到 Firebase 主控台建立專案、新增「網頁應用程式」後，把它給的 firebaseConfig 貼在下面。
-// 這些值不是密碼，放在公開網站上是正常的；資料安全由 firestore.rules 保護。
-// 在還沒填之前，app 會用「示範模式」執行（資料只存在這台裝置的瀏覽器）。
+// Firebase 設定（這些值不是密碼，放在公開網站上是正常的；資料安全由 firestore.rules 保護）
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyBP5b_nJDkTg92MfG5fh2iyTD-7hpZuOrE",
+  authDomain: "class-manage-4ead5.firebaseapp.com",
+  projectId: "class-manage-4ead5",
+  storageBucket: "class-manage-4ead5.firebasestorage.app",
+  messagingSenderId: "475129828916",
+  appId: "1:475129828916:web:48521c982abadb2710dc61",
 };
