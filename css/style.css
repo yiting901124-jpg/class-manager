@@ -441,3 +441,58 @@ select:focus, input:focus, textarea:focus { outline: 2px solid var(--primary-sof
 .tool-btn.on { background: var(--primary); border-color: var(--primary); }
 .ocr-status .bar span { background: var(--primary); }
 .phones a { color: var(--primary-ink); }
+
+/* 成績 */
+.nowrap { white-space: nowrap; }
+.chips-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: .4em 1.1em; cursor: pointer; font-weight: 500; }
+.pill:hover { border-color: #d9c8b6; }
+.pill.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.entry-layout { display: grid; gap: 18px; }
+@media (min-width: 900px) { .entry-layout { grid-template-columns: minmax(280px, 1fr) 1.4fr; align-items: start; } }
+.as-list { list-style: none; margin: 0; padding: 0; }
+.as-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; cursor: pointer; }
+.as-list li + li { border-top: 1px solid var(--rule); }
+.as-list li:hover { background: #f8f2ec; }
+.as-list li.on { background: var(--butter-soft); }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 18px; }
+.score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.score-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.score-row input { width: 84px; text-align: right; min-height: 38px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.score-stats { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+.score-stats b { color: var(--text); }
+.grade-table td, .grade-table th { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grade-table td:first-child, .grade-table th:first-child { text-align: left; position: sticky; left: 0; background: #fff; }
+.grade-table tbody tr { cursor: pointer; }
+.grade-table tbody tr:hover td, .grade-table tbody tr.on td { background: var(--butter-soft); }
+.grade-table tfoot td { border-top: 2px solid var(--line); border-bottom: 0; color: var(--muted); font-weight: 600; }
+.grade-table sup { color: var(--warn); }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.detail-sub { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.ds-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.ds-total { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+.ds-row { display: flex; justify-content: space-between; font-size: .9rem; padding: 3px 0; border-top: 1px dashed var(--rule); }
+.subject-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.subject-card { margin: 0; }
+.subject-card .icon-btn { font-size: 1rem; width: 32px; height: 32px; }
+.subject-card .icon-btn:disabled { opacity: .3; cursor: default; }
+.wline { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0 10px; }
+.wseg.c0, .wlist i.c0 { background: var(--primary); }
+.wseg.c1, .wlist i.c1 { background: var(--butter); }
+.wseg.c2, .wlist i.c2 { background: #a9c2a0; }
+.wseg.c3, .wlist i.c3 { background: #b9a6cf; }
+.wlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: .9rem; }
+.wlist li { display: flex; align-items: center; gap: 6px; }
+.wlist li b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.wlist li.zero { color: var(--muted); }
+.wlist i { width: 8px; height: 8px; border-radius: 2px; flex: none; background: var(--line); }
+.comp-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.comp-row .cn { flex: 1; min-width: 0; }
+.cw { display: flex; align-items: center; gap: 4px; }
+.cw input { width: 76px; text-align: right; }
+.small-x { font-size: 1rem; width: 34px; height: 34px; color: var(--muted); }
+.comp-foot { display: flex; align-items: center; justify-content: space-between; }
+.wsum { font-weight: 600; font-size: .9rem; }
+.wsum.ok { color: var(--pos); }
+.wsum.bad { color: var(--neg); }
+.bottomnav a { font-size: .7rem; }

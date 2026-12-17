@@ -6,9 +6,10 @@ import { view as todos } from "./todos.js";
 import { view as behavior } from "./behavior.js";
 import { view as students } from "./students.js";
 import { view as attendance } from "./attendance.js";
+import { view as grades } from "./grades.js";
 
 // 之後新增功能（出缺席、成績、作業…）只要寫一個 view 模組並加進這個陣列
-const VIEWS = [home, attendance, todos, counseling, behavior, students];
+const VIEWS = [home, attendance, grades, todos, counseling, behavior, students];
 
 const settings = {
   id: "settings",
@@ -33,7 +34,7 @@ const settings = {
         <div class="actions"><button class="btn ghost" data-act="export">⬇️ 下載備份</button>
         <label class="btn ghost">⬆️ 從備份還原<input type="file" accept=".json,application/json" hidden data-act="import"></label></div>
       </div>
-      <div class="card"><h3>關於</h3><p class="muted">導師班級管理：出缺席、輔導紀錄、代辦與行事曆、行為管理。</p></div>`;
+      <div class="card"><h3>關於</h3><p class="muted">導師班級管理：出缺席、成績、輔導紀錄、代辦與行事曆、行為管理。</p></div>`;
     const lo = root.querySelector("[data-act=logout]");
     if (lo) lo.onclick = async () => { if (confirm("確定登出？")) await store.signOut(); };
     root.querySelector("[data-act=export]").onclick = () => {
@@ -56,6 +57,10 @@ const settings = {
 const ALL = [...VIEWS, settings];
 const $ = (s) => document.querySelector(s);
 let current = null;
+let pendingRender = false;
+document.addEventListener("focusout", (e) => {
+  if (pendingRender && !e.relatedTarget?.matches?.("[data-live-input]")) setTimeout(render, 0);
+});
 
 function currentId() {
   const id = location.hash.replace("#", "");
@@ -74,6 +79,10 @@ function render() {
   current = id;
   // 有對話框開著時不重繪，避免打字中被打斷
   if (!changed && document.querySelector(".modal-backdrop")) return;
+  // 正在連續輸入（例如登記成績）時，等離開輸入格再重繪
+  const ae = document.activeElement;
+  if (!changed && ae?.matches?.("[data-live-input]") && main.contains(ae)) { pendingRender = true; return; }
+  pendingRender = false;
   const y = window.scrollY;
   v.render(main, go);
   if (changed) window.scrollTo(0, 0); else window.scrollTo(0, y);

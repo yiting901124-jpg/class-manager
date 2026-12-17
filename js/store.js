@@ -2,7 +2,7 @@
 // 之後要加新功能（出缺席、成績…），只要在 COLLECTIONS 加一個名稱即可。
 import { firebaseConfig } from "./config.js";
 
-export const COLLECTIONS = ["students", "counseling", "todos", "behaviors", "attendance", "settings"];
+export const COLLECTIONS = ["students", "counseling", "todos", "behaviors", "attendance", "subjects", "assessments", "settings"];
 
 const DEMO_KEY = "classapp-demo-v1";
 
