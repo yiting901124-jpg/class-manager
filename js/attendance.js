@@ -68,7 +68,7 @@ function dailyHTML() {
       <span>實到 <b>${st.length - absent.filter((id) => !["遲到", "早退"].includes(rec[id].status)).length}</b></span>
       ${STATUSES.map((s) => { const n = absent.filter((id) => rec[id].status === s.key).length; return n ? `<span class="att-pill ${s.cls}">${s.key} ${n}</span>` : ""; }).join("")}
       <span class="spacer"></span>
-      ${doc?.taken ? '<span class="tag done">✓ 已點名</span>' : `<button class="btn small primary" data-act="allin">✓ 全班到齊</button>`}
+      ${doc?.taken ? '<span class="stamp small" title="今天已點名">已點名</span>' : `<button class="btn small primary" data-act="allin">✓ 全班到齊</button>`}
     </div>
     <p class="hint">預設全部出席。點選缺席、遲到的學生（可多選），再按下方的假別。點「備註」可以補充說明。</p>
     <div class="board-tools"><span class="spacer"></span><button class="btn small ghost" data-act="all">${sel.size === st.length ? "取消全選" : "全選"}</button></div>
@@ -142,7 +142,7 @@ function detailHTML(id, from, to) {
 export const view = {
   id: "attendance",
   title: "出缺席",
-  icon: "✅",
+  icon: "📋",
   render(root) {
     const rerender = () => view.render(root);
     root.innerHTML = `

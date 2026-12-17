@@ -1,3 +1,4 @@
+import { toolbarHTML, bindTextTools, stopDictation } from "./textTools.js";
 // 共用的介面小工具
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -53,9 +54,10 @@ export function openForm({ title, fields, submitText = "儲存", onSubmit, onDel
   document.body.appendChild(dlg);
   document.body.classList.add("no-scroll");
   const form = dlg.querySelector("form");
-  const close = () => { dlg.remove(); document.body.classList.remove("no-scroll"); window.dispatchEvent(new Event("modal-closed")); };
+  const close = () => { stopDictation(); dlg.remove(); document.body.classList.remove("no-scroll"); window.dispatchEvent(new Event("modal-closed")); };
   dlg.querySelectorAll(".close").forEach((b) => b.addEventListener("click", close));
   dlg.addEventListener("mousedown", (e) => { if (e.target === dlg) close(); });
+  bindTextTools(form);
   const first = form.querySelector("input:not([type=checkbox]),textarea,select");
   if (first && window.matchMedia("(min-width: 800px)").matches) first.focus();
 
@@ -97,7 +99,7 @@ function fieldHTML(f) {
   const ph = f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : "";
   switch (f.type) {
     case "textarea":
-      return `<div class="field">${label}<textarea id="${id}" name="${f.name}" rows="${f.rows || 4}"${ph}${req}>${esc(v)}</textarea></div>`;
+      return `<div class="field">${label}<textarea id="${id}" name="${f.name}" rows="${f.rows || 4}"${ph}${req}>${esc(v)}</textarea>${f.tools ? toolbarHTML(f.name) : ""}</div>`;
     case "select":
       return `<div class="field">${label}<select id="${id}" name="${f.name}"${req}>
         ${(f.options || []).map((o) => {

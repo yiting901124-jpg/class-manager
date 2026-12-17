@@ -15,8 +15,8 @@ export function editCounseling(r = {}) {
       { name: "studentIds", label: "學生（可多選）", type: "students", required: true, options: students(), value: r.studentIds || (ui.student ? [ui.student] : []) },
       { name: "category", label: "類別", type: "select", options: CATEGORIES, value: r.category },
       { name: "method", label: "方式", type: "select", options: METHODS, value: r.method },
-      { name: "content", label: "內容與觀察", type: "textarea", rows: 6, required: true, value: r.content },
-      { name: "action", label: "處理方式與後續", type: "textarea", rows: 3, value: r.action },
+      { name: "content", label: "內容與觀察", type: "textarea", rows: 6, required: true, value: r.content, tools: true },
+      { name: "action", label: "處理方式與後續", type: "textarea", rows: 3, value: r.action, tools: true },
       { name: "followUp", label: "追蹤日期（會顯示在行事曆上）", type: "date", value: r.followUp },
       { name: "status", label: "狀態", type: "select", options: ["追蹤中", "已結案"], value: r.status || "追蹤中" },
     ],
@@ -79,13 +79,13 @@ export const view = {
 function card(r) {
   const shown = ui.showAll || ui.reveal.has(r.id);
   const overdue = r.status !== "已結案" && r.followUp && r.followUp < today();
-  return `<article class="card record" data-id="${esc(r.id)}">
+  return `<article class="card record ${r.status === "已結案" ? "closed" : ""}" data-id="${esc(r.id)}">
     <div class="record-head">
       <span class="date">${fmtDate(r.date)}</span>
       <b>${(r.studentIds || []).map((id) => esc(studentLabel(id))).join("、")}</b>
       ${r.category ? `<span class="tag">${esc(r.category)}</span>` : ""}
       ${r.method ? `<span class="tag outline">${esc(r.method)}</span>` : ""}
-      <span class="tag ${r.status === "已結案" ? "done" : "warn"}">${esc(r.status || "追蹤中")}</span>
+      ${r.status === "已結案" ? '<span class="stamp small">結案</span>' : '<span class="tag warn">追蹤中</span>'}
     </div>
     <div class="secret ${shown ? "" : "blur"}" title="點一下顯示／隱藏">
       <p class="pre">${esc(r.content)}</p>
