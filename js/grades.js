@@ -6,11 +6,6 @@ import { students, studentLabel } from "./students.js";
 // subjects:    { id, name, order, components: [{ id, name, weight }] }   weight 為百分比
 // assessments: { id, term, subjectId, componentId, title, date, max, scores: { studentId: number } }
 
-const DEFAULT_COMPONENTS = [
-  ["平時測驗", 30], ["作業", 10], ["期中評量", 30], ["期末評量", 30],
-];
-const DEFAULT_SUBJECTS = ["國語", "數學", "英語", "自然", "社會"];
-
 // 學期：8 月到隔年 1 月是上學期，2 到 7 月是下學期（民國年）
 export function currentTerm(d = new Date()) {
   const y = d.getFullYear(), m = d.getMonth() + 1;
@@ -51,21 +46,13 @@ export function subjectScore(subject, studentId, list = termAssessments()) {
   return { parts, total, partial: used.length > 0 && used.length < parts.filter((p) => Number(p.c.weight) > 0).length };
 }
 
-function ensureDefaults() {
-  if (data.subjects.length) return;
-  putMany("subjects", DEFAULT_SUBJECTS.map((name, i) => ({
-    name, order: i, components: DEFAULT_COMPONENTS.map(([n, w]) => ({ id: uid(), name: n, weight: w })),
-  })));
-  toast("已建立預設科目，可以到「科目設定」修改");
-}
-
 // ---------- 科目設定 ----------
 function editSubject(s = {}) {
-  const comps = (s.components?.length ? s.components : DEFAULT_COMPONENTS.map(([name, weight]) => ({ id: uid(), name, weight }))).map((c) => ({ ...c }));
+  const comps = (s.components?.length ? s.components : [{ id: uid(), name: "", weight: "" }]).map((c) => ({ ...c }));
   const rowsHTML = () => comps.map((c, i) => `
     <div class="comp-row" data-i="${i}">
-      <input class="cn" value="${esc(c.name)}" placeholder="項目名稱，例如：作業" aria-label="項目名稱">
-      <div class="cw"><input class="cwv" type="number" inputmode="decimal" min="0" max="100" value="${esc(c.weight)}" aria-label="占比"><span>%</span></div>
+      <input class="cn" value="${esc(c.name)}" placeholder="項目名稱" aria-label="項目名稱">
+      <div class="cw"><input class="cwv" type="number" inputmode="decimal" min="0" max="100" value="${esc(c.weight)}" placeholder="占比" aria-label="占比"><span>%</span></div>
       <button type="button" class="icon-btn small-x" data-rm="${i}" aria-label="刪除這個項目">✕</button>
     </div>`).join("");
   const { form } = openForm({
@@ -79,6 +66,7 @@ function editSubject(s = {}) {
       sync();
       const list = comps.filter((c) => c.name.trim());
       if (!list.length) { alert("請至少設定一個成績項目"); return false; }
+      if (list.some((c) => String(c.weight).trim() === "")) { alert("請幫每個項目填上占比"); return false; }
       const sum = list.reduce((x, c) => x + Number(c.weight || 0), 0);
       if (Math.abs(sum - 100) > 0.01) { alert(`占比合計是 ${sum}%，請調整成 100%`); return false; }
       put("subjects", { ...s, name: v.name, order: s.order ?? data.subjects.length, components: list.map((c) => ({ id: c.id, name: c.name.trim(), weight: Number(c.weight) })) });
@@ -142,13 +130,14 @@ function settingsHTML() {
         <ul class="wlist">${(s.components || []).map((c, k) => `<li class="${Number(c.weight) > 0 ? "" : "zero"}"><i class="c${(s.components || []).filter((x) => Number(x.weight) > 0).indexOf(c) % 4}"></i>${esc(c.name)}<b>${fmt(Number(c.weight))}%</b></li>`).join("")}</ul>
         ${Math.abs(sum - 100) > 0.01 ? `<p class="danger-text small">占比合計 ${fmt(sum)}%，請調整成 100%</p>` : ""}
       </div>`;
-    }).join("")}</div>` : emptyState("還沒有科目", `<button class="btn primary" data-act="defaults">建立預設科目（國語、數學、英語、自然、社會）</button>`)}`;
+    }).join("")}</div>` : emptyState("還沒有科目。新增科目後，自己設定這科有哪些成績項目和各占多少比例。", `<button class="btn primary" data-act="addsub">＋ 新增科目</button>`)}`;
 }
 
 // ---------- 登記成績 ----------
 function editAssessment(a = {}) {
   const sub = subjectById(a.subjectId || ui.subjectId);
   if (!sub) return;
+  if (!sub.components?.length) { alert(`「${sub.name}」還沒有設定成績項目和占比，請先設定`); editSubject(sub); return; }
   openForm({
     title: a.id ? "編輯評量" : `新增評量：${sub.name}`,
     fields: [
@@ -231,7 +220,7 @@ function saveScore(input) {
 function summaryHTML() {
   const subs = subjects();
   const st = students();
-  if (!subs.length) return emptyState("還沒有科目", `<button class="btn primary" data-act="defaults">建立預設科目（國語、數學、英語、自然、社會）</button>`);
+  if (!subs.length) return emptyState("還沒有科目，請先到「科目設定」新增科目並設定占比", `<button class="btn primary" data-tab="settings">前往科目設定</button>`);
   if (!st.length) return emptyState("請先新增學生名單");
   const list = termAssessments();
   const rows = st.map((s) => {
@@ -294,9 +283,7 @@ export const view = {
       ui.assessmentId = ""; ui.detail = "";
       rerender();
     };
-    root.querySelectorAll("[data-act=defaults]").forEach((b) => (b.onclick = ensureDefaults));
-    const addsub = root.querySelector("[data-act=addsub]");
-    if (addsub) addsub.onclick = () => editSubject();
+    root.querySelectorAll("[data-act=addsub]").forEach((b) => (b.onclick = () => editSubject()));
     root.querySelectorAll("[data-editsub]").forEach((b) => (b.onclick = () => editSubject(subjectById(b.dataset.editsub))));
     root.querySelectorAll("[data-move]").forEach((b) => (b.onclick = () => moveSubject(b.dataset.move, Number(b.dataset.dir))));
     root.querySelectorAll("[data-sub]").forEach((b) => (b.onclick = () => { ui.subjectId = b.dataset.sub; ui.assessmentId = ""; rerender(); }));
