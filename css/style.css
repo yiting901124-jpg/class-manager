@@ -340,13 +340,14 @@ h4 { font-size: .85rem; font-weight: 500; letter-spacing: .04em; }
 .brand img { border-radius: 8px; }
 .user .tag.warn { background: var(--butter-soft); color: var(--warn); }
 .bottomnav { background: rgba(246,239,231,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
-.bottomnav a .ic { filter: grayscale(1); opacity: .55; }
+.bottomnav a { color: #5a4b47; }
+.bottomnav a .ic { filter: none; opacity: 1; }
 .bottomnav a.on { color: var(--primary-ink); }
 .bottomnav a.on .ic { filter: none; opacity: 1; }
 @media (min-width: 800px) {
   .sidenav { background: #f6efe7; border-right: 1px solid var(--line); padding: 20px 14px; gap: 2px; }
-  .sidenav a { color: var(--muted); padding: 10px 14px; border-radius: 10px; font-size: .98rem; position: relative; }
-  .sidenav a .ic { filter: grayscale(1); opacity: .55; }
+  .sidenav a { color: #4a3d3a; font-weight: 500; padding: 10px 14px; border-radius: 10px; font-size: .98rem; position: relative; }
+  .sidenav a .ic { filter: none; opacity: 1; }
   .sidenav a:hover { background: #efe5da; color: var(--text); }
   .sidenav a.on { background: var(--butter-soft); color: var(--primary-ink); font-weight: 600; }
   .sidenav a.on .ic { filter: none; opacity: 1; }
